@@ -7,9 +7,11 @@
 .type fcn_tc, @function
 
 fcn_1:
+    mov  edi, 0
     jmp  fcn_tc
 
 fcn_2:
+    mov  edi, 1
     jmp  fcn_tc
 
 fcn_tc:
