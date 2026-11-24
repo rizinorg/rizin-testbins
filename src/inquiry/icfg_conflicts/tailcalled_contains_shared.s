@@ -9,20 +9,20 @@
 fcn_0:
     push rbp
     mov  rbp, rsp
-    call tc
+    call fcn_tc
     ret
 
 fcn_1:
     push rbp
     mov  rbp, rsp
-    jmp  tc
+    jmp  fcn_tc
 
 fcn_2:
     push rbp
     mov  rbp, rsp
     jmp  shared_block
 
-tc:
+fcn_tc:
     mov  eax, 1
 shared_block:
     pop  rbp
