@@ -20,6 +20,7 @@
 .type fcn_c3, @function
 .type fcn_c4, @function
 
+.align 0x100
 pattern_a:
 fcn_a1:
     jmp  fcn_a4.b
@@ -38,6 +39,7 @@ fcn_a4.b:
     mov  ecx, 1
     ret
 
+.align 0x100
 pattern_b:
 fcn_b1:
     jmp  fcn_b4
@@ -56,6 +58,7 @@ fcn_b4.b:
     mov  ecx, 1
     ret
 
+.align 0x100
 pattern_c:
 fcn_c1:
     jmp  fcn_c4.a
