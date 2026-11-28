@@ -201,3 +201,5 @@ clang -target riscv64 -c -O1 src/riscv_branch_far.c -o elf/riscv_relocs_branch_f
    ```bash
    clang -target riscv64 -march=rv64ic -c -O1 src/riscv_branch_compressed_far.c -o elf/riscv_relocs_rvc_branch_far_64
    ```
+
+ * F/D self-checking RzIL tests (`elf/riscv/fd/`, ported from riscv-tests and riscv-arch-test): see [rzil/riscv/fd/README.md](rzil/riscv/fd/README.md) for sources, build and regeneration instructions.
