@@ -1,0 +1,1999 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from riscv-arch-test tests/rv64i/D/D-fcvt.l.d-00.S (commit 5f2316340208045b659ffbdb3990dfc3e677bbd6)
+// by act2c.py. Do not edit; regenerate instead.
+// Upstream config: MXLEN=64 MARCH=rv64ifd_zicsr_zifencei test FLEN=64
+// 488 signature slots; expected values recorded on QEMU user mode.
+
+#include "act_env.h"
+
+__asm__(".set ACT_DATA_STRIDE, 8\n");
+
+__attribute__((used, aligned(16))) unsigned long long act_testdata[244] = {
+	0xac453d7d04254200ULL, 0xb5f3dda72c636b35ULL, 0x1872412b4f4c0fc2ULL, 0xdb38bc443ea47a08ULL,
+	0x803e3452d8fa302cULL, 0x4afbfb18d4dbc649ULL, 0xf3a539ce1b5440cfULL, 0xb12b7189f8726a3eULL,
+	0xcb26b2a41d497f6fULL, 0xd8ac183d97639b7dULL, 0x8be8858c485b9c3fULL, 0x343ba9522554ba96ULL,
+	0x68e93374f4092a5aULL, 0xce5b4c97ae601a14ULL, 0xfa90da8eed499c39ULL, 0xfed01847d69ed472ULL,
+	0x9cc7422faaeb2a35ULL, 0x6f41beb426c358aaULL, 0x96d0b4b646833311ULL, 0x16c724063f05fd36ULL,
+	0xada653ee8280305cULL, 0xf465bdd80edd790bULL, 0xd177cedee6b4b31eULL, 0x3f2e89040e4c0c65ULL,
+	0x5cc9d1caf26ad977ULL, 0xea73e3cd8d253044ULL, 0x7b53197c87c00a83ULL, 0x2e50be8ffee14007ULL,
+	0x21f4efeb9f87ef65ULL, 0xb38e0b65b2da5421ULL, 0x42959d57ea52655cULL, 0x3c4712a337d5114dULL,
+	0x56a964efb11b7b44ULL, 0xc4b15ffdf516f56bULL, 0xbfb356ab2eff3fd9ULL, 0x48e2a2f612d1a5e0ULL,
+	0x34e226565a941a31ULL, 0xe8c090e168a71b4dULL, 0xcbec73d5e5ff3e2eULL, 0x2d1835d76998a21dULL,
+	0x9ddba874242ff908ULL, 0x0207646e12323806ULL, 0x7f4ace4781247f9fULL, 0x35394afe39714903ULL,
+	0x947079414dc93c0cULL, 0x545eaf5be135900eULL, 0xce2a49c239f2fdc1ULL, 0xa76a223f78260ef4ULL,
+	0x02938c0537b57583ULL, 0x8a84202a96bc47ddULL, 0xdb82c3ddde34a8d6ULL, 0x4e4eb8e2fc483fa1ULL,
+	0xb8b74287c357d887ULL, 0x668cda6006f6e810ULL, 0x23f81339a5163f95ULL, 0x78508e75398f23c6ULL,
+	0xbc690008020be1afULL, 0xed8cae84f2ec13e1ULL, 0x4165baeb456a749bULL, 0xa0055f5a613e14e5ULL,
+	0xd0766523b2dc56fbULL, 0x0af5457970ed4f02ULL, 0x0a720ebffe0c18a2ULL, 0xb2e652953796b080ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x8000000000000000ULL, 0x8000000000000000ULL,
+	0x8000000000000000ULL, 0x8000000000000000ULL, 0x8000000000000000ULL, 0x8000000000000000ULL,
+	0x3ff0000000000000ULL, 0x3ff0000000000000ULL, 0x3ff0000000000000ULL, 0x3ff0000000000000ULL,
+	0x3ff0000000000000ULL, 0x3ff0000000000000ULL, 0xbff0000000000000ULL, 0xbff0000000000000ULL,
+	0xbff0000000000000ULL, 0xbff0000000000000ULL, 0xbff0000000000000ULL, 0xbff0000000000000ULL,
+	0x4004000000000000ULL, 0x4004000000000000ULL, 0x4004000000000000ULL, 0x4004000000000000ULL,
+	0x4004000000000000ULL, 0x4004000000000000ULL, 0xc004000000000000ULL, 0xc004000000000000ULL,
+	0xc004000000000000ULL, 0xc004000000000000ULL, 0xc004000000000000ULL, 0xc004000000000000ULL,
+	0x4340000000000000ULL, 0x4340000000000000ULL, 0x4340000000000000ULL, 0x4340000000000000ULL,
+	0x4340000000000000ULL, 0x4340000000000000ULL, 0xc340000000000000ULL, 0xc340000000000000ULL,
+	0xc340000000000000ULL, 0xc340000000000000ULL, 0xc340000000000000ULL, 0xc340000000000000ULL,
+	0x0010000000000000ULL, 0x0010000000000000ULL, 0x0010000000000000ULL, 0x0010000000000000ULL,
+	0x0010000000000000ULL, 0x0010000000000000ULL, 0x8010000000000000ULL, 0x8010000000000000ULL,
+	0x8010000000000000ULL, 0x8010000000000000ULL, 0x8010000000000000ULL, 0x8010000000000000ULL,
+	0x7fefffffffffffffULL, 0x7fefffffffffffffULL, 0x7fefffffffffffffULL, 0x7fefffffffffffffULL,
+	0x7fefffffffffffffULL, 0x7fefffffffffffffULL, 0xffefffffffffffffULL, 0xffefffffffffffffULL,
+	0xffefffffffffffffULL, 0xffefffffffffffffULL, 0xffefffffffffffffULL, 0xffefffffffffffffULL,
+	0x000fffffffffffffULL, 0x000fffffffffffffULL, 0x000fffffffffffffULL, 0x000fffffffffffffULL,
+	0x000fffffffffffffULL, 0x000fffffffffffffULL, 0x800fffffffffffffULL, 0x800fffffffffffffULL,
+	0x800fffffffffffffULL, 0x800fffffffffffffULL, 0x800fffffffffffffULL, 0x800fffffffffffffULL,
+	0x0008000000000000ULL, 0x0008000000000000ULL, 0x0008000000000000ULL, 0x0008000000000000ULL,
+	0x0008000000000000ULL, 0x0008000000000000ULL, 0x8008000000000000ULL, 0x8008000000000000ULL,
+	0x8008000000000000ULL, 0x8008000000000000ULL, 0x8008000000000000ULL, 0x8008000000000000ULL,
+	0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL,
+	0x0000000000000001ULL, 0x0000000000000001ULL, 0x8000000000000001ULL, 0x8000000000000001ULL,
+	0x8000000000000001ULL, 0x8000000000000001ULL, 0x8000000000000001ULL, 0x8000000000000001ULL,
+	0x7ff0000000000000ULL, 0x7ff0000000000000ULL, 0x7ff0000000000000ULL, 0x7ff0000000000000ULL,
+	0x7ff0000000000000ULL, 0x7ff0000000000000ULL, 0xfff0000000000000ULL, 0xfff0000000000000ULL,
+	0xfff0000000000000ULL, 0xfff0000000000000ULL, 0xfff0000000000000ULL, 0xfff0000000000000ULL,
+	0x7ff8000000000000ULL, 0x7ff8000000000000ULL, 0x7ff8000000000000ULL, 0x7ff8000000000000ULL,
+	0x7ff8000000000000ULL, 0x7ff8000000000000ULL, 0x7fffffffffffffffULL, 0x7fffffffffffffffULL,
+	0x7fffffffffffffffULL, 0x7fffffffffffffffULL, 0x7fffffffffffffffULL, 0x7fffffffffffffffULL,
+	0xfff8000000000000ULL, 0xfff8000000000000ULL, 0xfff8000000000000ULL, 0xfff8000000000000ULL,
+	0xfff8000000000000ULL, 0xfff8000000000000ULL, 0x7ff0000000000001ULL, 0x7ff0000000000001ULL,
+	0x7ff0000000000001ULL, 0x7ff0000000000001ULL, 0x7ff0000000000001ULL, 0x7ff0000000000001ULL,
+	0x7ff7ffffffffffffULL, 0x7ff7ffffffffffffULL, 0x7ff7ffffffffffffULL, 0x7ff7ffffffffffffULL,
+	0x7ff7ffffffffffffULL, 0x7ff7ffffffffffffULL, 0xfff0000000000001ULL, 0xfff0000000000001ULL,
+	0xfff0000000000001ULL, 0xfff0000000000001ULL, 0xfff0000000000001ULL, 0xfff0000000000001ULL,
+	0x5a392534a57711adULL, 0x5a392534a57711adULL, 0x5a392534a57711adULL, 0x5a392534a57711adULL,
+	0x5a392534a57711adULL, 0x5a392534a57711adULL, 0xa6e895993737426cULL, 0xa6e895993737426cULL,
+	0xa6e895993737426cULL, 0xa6e895993737426cULL, 0xa6e895993737426cULL, 0xa6e895993737426cULL,
+	0xe19b48d6ead542a7ULL, 0xc06ea76981f615dbULL, 0xe44216b504c71b60ULL, 0x1b6dd81287885146ULL,
+	0x4b244a1b65b6b0e3ULL, 0xf7fa2886ddf7157aULL, 0x5a8232aa1d315fa7ULL, 0xa4bf00ccc380eb0bULL,
+	0x1ee9fc9809576510ULL, 0xa4cdf3ad4928e807ULL, 0x911a0c4b5d7ea1f7ULL, 0x4ba061eacaa5f27eULL,
+};
+
+__attribute__((used, aligned(16))) unsigned long long act_signature[488] = {
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000056755fa9499ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000add75aULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL,
+	0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL,
+	0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL,
+	0xffffffffffffffffULL, 0x0000000000000000ULL, 0xffffffffffffffffULL, 0x0000000000000000ULL,
+	0xffffffffffffffffULL, 0x0000000000000000ULL, 0xffffffffffffffffULL, 0x0000000000000000ULL,
+	0xffffffffffffffffULL, 0x0000000000000000ULL, 0xffffffffffffffffULL, 0x0000000000000000ULL,
+	0x0000000000000002ULL, 0x0000000000000001ULL, 0x0000000000000002ULL, 0x0000000000000001ULL,
+	0x0000000000000003ULL, 0x0000000000000001ULL, 0x0000000000000002ULL, 0x0000000000000001ULL,
+	0x0000000000000002ULL, 0x0000000000000001ULL, 0x0000000000000003ULL, 0x0000000000000001ULL,
+	0xfffffffffffffffeULL, 0x0000000000000001ULL, 0xfffffffffffffffdULL, 0x0000000000000001ULL,
+	0xfffffffffffffffdULL, 0x0000000000000001ULL, 0xfffffffffffffffeULL, 0x0000000000000001ULL,
+	0xfffffffffffffffeULL, 0x0000000000000001ULL, 0xfffffffffffffffeULL, 0x0000000000000001ULL,
+	0x0020000000000000ULL, 0x0000000000000000ULL, 0x0020000000000000ULL, 0x0000000000000000ULL,
+	0x0020000000000000ULL, 0x0000000000000000ULL, 0x0020000000000000ULL, 0x0000000000000000ULL,
+	0x0020000000000000ULL, 0x0000000000000000ULL, 0x0020000000000000ULL, 0x0000000000000000ULL,
+	0xffe0000000000000ULL, 0x0000000000000000ULL, 0xffe0000000000000ULL, 0x0000000000000000ULL,
+	0xffe0000000000000ULL, 0x0000000000000000ULL, 0xffe0000000000000ULL, 0x0000000000000000ULL,
+	0xffe0000000000000ULL, 0x0000000000000000ULL, 0xffe0000000000000ULL, 0x0000000000000000ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000001ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0xffffffffffffff0aULL, 0x0000000000000001ULL,
+	0x8000000000000000ULL, 0x0000000000000010ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x7fffffffffffffffULL, 0x0000000000000010ULL, 0x8000000000000000ULL, 0x0000000000000010ULL,
+	0x7fffffffffffffffULL, 0x0000000000000011ULL, 0x0000000000000000ULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0xffffffffffffffffULL, 0x0000000000000001ULL,
+	0x0000000000000000ULL, 0x0000000000000001ULL, 0x7fffffffffffffffULL, 0x0000000000000010ULL,
+};
+__attribute__((used)) const act_xlen_t act_signature_size = sizeof(act_signature);
+
+__asm__(
+	".text\n"
+	".global _start\n"
+	"_start:\n"
+	"  ACT_START\n"
+	/* Testcase cp_rd (Test destination rd = x0) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x3, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b0:\n"
+	"  fcvt.l.d x0, f21\n"
+	"  RVTEST_SIGUPD x2, x5, x4, x0\n"
+	"  RVTEST_SIGUPD_FFLAGS x2, x5, x4\n"
+	/* Testcase cp_rd (Test destination rd = x1) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x3, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b1:\n"
+	"  fcvt.l.d x1, f15\n"
+	"  RVTEST_SIGUPD x2, x5, x4, x1\n"
+	"  RVTEST_SIGUPD_FFLAGS x2, x5, x4\n"
+	"  mv x16, x2\n"
+	/* Testcase cp_rd (Test destination rd = x2) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x3, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b2:\n"
+	"  fcvt.l.d x2, f5\n"
+	"  RVTEST_SIGUPD x16, x5, x4, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x5, x4\n"
+	"  mv x1, x3\n"
+	/* Testcase cp_rd (Test destination rd = x3) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b3:\n"
+	"  fcvt.l.d x3, f6\n"
+	"  RVTEST_SIGUPD x16, x5, x4, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x5, x4\n"
+	"  mv x13, x4\n"
+	"  mv x14, x5\n"
+	/* Testcase cp_rd (Test destination rd = x4) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b4:\n"
+	"  fcvt.l.d x4, f27\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x5) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b5:\n"
+	"  fcvt.l.d x5, f15\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x6) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b6:\n"
+	"  fcvt.l.d x6, f3\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x7) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f10\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b7:\n"
+	"  fcvt.l.d x7, f10\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x7\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x8) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b8:\n"
+	"  fcvt.l.d x8, f29\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x8\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x9) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b9:\n"
+	"  fcvt.l.d x9, f29\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x10) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b10:\n"
+	"  fcvt.l.d x10, f6\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x11) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b11:\n"
+	"  fcvt.l.d x11, f24\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	/* Testcase cp_rd (Test destination rd = x12) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f17\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b12:\n"
+	"  fcvt.l.d x12, f17\n"
+	"  RVTEST_SIGUPD x16, x14, x13, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x14, x13\n"
+	"  mv x7, x13\n"
+	"  mv x8, x14\n"
+	/* Testcase cp_rd (Test destination rd = x13) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b13:\n"
+	"  fcvt.l.d x13, f7\n"
+	"  RVTEST_SIGUPD x16, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x14) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b14:\n"
+	"  fcvt.l.d x14, f9\n"
+	"  RVTEST_SIGUPD x16, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x15) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b15:\n"
+	"  fcvt.l.d x15, f31\n"
+	"  RVTEST_SIGUPD x16, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x16, x8, x7\n"
+	"  mv x30, x16\n"
+	/* Testcase cp_rd (Test destination rd = x16) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b16:\n"
+	"  fcvt.l.d x16, f2\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x17) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f17\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b17:\n"
+	"  fcvt.l.d x17, f17\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x18) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f0\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b18:\n"
+	"  fcvt.l.d x18, f0\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x19) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b19:\n"
+	"  fcvt.l.d x19, f29\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x20) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b20:\n"
+	"  fcvt.l.d x20, f28\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x21) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f17\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b21:\n"
+	"  fcvt.l.d x21, f17\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x22) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b22:\n"
+	"  fcvt.l.d x22, f22\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x23) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b23:\n"
+	"  fcvt.l.d x23, f2\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x24) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f30\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b24:\n"
+	"  fcvt.l.d x24, f30\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x25) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b25:\n"
+	"  fcvt.l.d x25, f20\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x25\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x26) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b26:\n"
+	"  fcvt.l.d x26, f16\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x27) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b27:\n"
+	"  fcvt.l.d x27, f28\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x28) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b28:\n"
+	"  fcvt.l.d x28, f13\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x29) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b29:\n"
+	"  fcvt.l.d x29, f31\n"
+	"  RVTEST_SIGUPD x30, x8, x7, x29\n"
+	"  RVTEST_SIGUPD_FFLAGS x30, x8, x7\n"
+	"  mv x25, x30\n"
+	/* Testcase cp_rd (Test destination rd = x30) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b30:\n"
+	"  fcvt.l.d x30, f13\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_rd (Test destination rd = x31) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f10\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_rd_b31:\n"
+	"  fcvt.l.d x31, f10\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x31\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f0) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f0\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b0:\n"
+	"  fcvt.l.d x13, f0\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f1) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b1:\n"
+	"  fcvt.l.d x10, f1\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f2) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b2:\n"
+	"  fcvt.l.d x3, f2\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f3) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b3:\n"
+	"  fcvt.l.d x14, f3\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f4) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f4\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b4:\n"
+	"  fcvt.l.d x3, f4\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f5) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b5:\n"
+	"  fcvt.l.d x4, f5\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f6) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b6:\n"
+	"  fcvt.l.d x13, f6\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f7) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b7:\n"
+	"  fcvt.l.d x23, f7\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f8) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b8:\n"
+	"  fcvt.l.d x30, f8\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f9) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b9:\n"
+	"  fcvt.l.d x20, f9\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f10) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f10\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b10:\n"
+	"  fcvt.l.d x28, f10\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f11) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b11:\n"
+	"  fcvt.l.d x17, f11\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f12) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b12:\n"
+	"  fcvt.l.d x23, f12\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f13) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b13:\n"
+	"  fcvt.l.d x6, f13\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f14) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b14:\n"
+	"  fcvt.l.d x2, f14\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f15) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b15:\n"
+	"  fcvt.l.d x3, f15\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f16) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b16:\n"
+	"  fcvt.l.d x17, f16\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f17) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f17\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b17:\n"
+	"  fcvt.l.d x12, f17\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f18) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b18:\n"
+	"  fcvt.l.d x27, f18\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f19) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b19:\n"
+	"  fcvt.l.d x30, f19\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f20) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b20:\n"
+	"  fcvt.l.d x9, f20\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f21) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b21:\n"
+	"  fcvt.l.d x31, f21\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x31\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f22) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b22:\n"
+	"  fcvt.l.d x12, f22\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f23) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f23\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b23:\n"
+	"  fcvt.l.d x28, f23\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f24) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b24:\n"
+	"  fcvt.l.d x16, f24\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f25) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f25\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b25:\n"
+	"  fcvt.l.d x23, f25\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f26) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b26:\n"
+	"  fcvt.l.d x30, f26\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f27) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b27:\n"
+	"  fcvt.l.d x14, f27\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f28) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b28:\n"
+	"  fcvt.l.d x30, f28\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f29) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b29:\n"
+	"  fcvt.l.d x27, f29\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f30) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f30\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b30:\n"
+	"  fcvt.l.d x23, f30\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1 (Test source fs1 = f31) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_b31:\n"
+	"  fcvt.l.d x11, f31\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 1\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_dyn:\n"
+	"  fcvt.l.d x13, f12, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f25\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_rdn:\n"
+	"  fcvt.l.d x10, f25, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f23\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_rmm:\n"
+	"  fcvt.l.d x13, f23, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_rne:\n"
+	"  fcvt.l.d x4, f5, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_rtz:\n"
+	"  fcvt.l.d x19, f5, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x0_rup:\n"
+	"  fcvt.l.d x27, f19, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_dyn:\n"
+	"  fcvt.l.d x31, f7, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x31\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_rdn:\n"
+	"  fcvt.l.d x11, f16, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_rmm:\n"
+	"  fcvt.l.d x20, f9, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_rne:\n"
+	"  fcvt.l.d x24, f15, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_rtz:\n"
+	"  fcvt.l.d x2, f15, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000000_rup:\n"
+	"  fcvt.l.d x13, f2, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_dyn:\n"
+	"  fcvt.l.d x16, f14, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_rdn:\n"
+	"  fcvt.l.d x4, f13, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_rmm:\n"
+	"  fcvt.l.d x2, f5, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_rne:\n"
+	"  fcvt.l.d x9, f11, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_rtz:\n"
+	"  fcvt.l.d x28, f22, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x3ff0000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x3ff0000000000000_rup:\n"
+	"  fcvt.l.d x19, f3, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_dyn:\n"
+	"  fcvt.l.d x22, f24, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_rdn:\n"
+	"  fcvt.l.d x11, f16, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_rmm:\n"
+	"  fcvt.l.d x26, f6, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_rne:\n"
+	"  fcvt.l.d x14, f21, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_rtz:\n"
+	"  fcvt.l.d x2, f20, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xbff0000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xbff0000000000000_rup:\n"
+	"  fcvt.l.d x26, f1, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_dyn:\n"
+	"  fcvt.l.d x9, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f23\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_rdn:\n"
+	"  fcvt.l.d x30, f23, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_rmm:\n"
+	"  fcvt.l.d x10, f6, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_rne:\n"
+	"  fcvt.l.d x18, f29, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_rtz:\n"
+	"  fcvt.l.d x17, f26, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4004000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4004000000000000_rup:\n"
+	"  fcvt.l.d x16, f20, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_dyn:\n"
+	"  fcvt.l.d x13, f22, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_rdn:\n"
+	"  fcvt.l.d x12, f22, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f30\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_rmm:\n"
+	"  fcvt.l.d x16, f30, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_rne:\n"
+	"  fcvt.l.d x18, f11, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f10\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_rtz:\n"
+	"  fcvt.l.d x12, f10, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc004000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc004000000000000_rup:\n"
+	"  fcvt.l.d x17, f16, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_dyn:\n"
+	"  fcvt.l.d x10, f13, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_rdn:\n"
+	"  fcvt.l.d x18, f26, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_rmm:\n"
+	"  fcvt.l.d x11, f24, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_rne:\n"
+	"  fcvt.l.d x15, f26, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_rtz:\n"
+	"  fcvt.l.d x22, f12, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x4340000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x4340000000000000_rup:\n"
+	"  fcvt.l.d x5, f20, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_dyn:\n"
+	"  fcvt.l.d x17, f16, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_rdn:\n"
+	"  fcvt.l.d x12, f8, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_rmm:\n"
+	"  fcvt.l.d x19, f21, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f25\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_rne:\n"
+	"  fcvt.l.d x18, f25, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f25\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_rtz:\n"
+	"  fcvt.l.d x19, f25, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xc340000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xc340000000000000_rup:\n"
+	"  fcvt.l.d x9, f21, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_dyn:\n"
+	"  fcvt.l.d x30, f2, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_rdn:\n"
+	"  fcvt.l.d x18, f21, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_rmm:\n"
+	"  fcvt.l.d x31, f21, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x31\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_rne:\n"
+	"  fcvt.l.d x20, f26, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f25\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_rtz:\n"
+	"  fcvt.l.d x29, f25, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x29\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0010000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x10000000000000_rup:\n"
+	"  fcvt.l.d x18, f20, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_dyn:\n"
+	"  fcvt.l.d x27, f26, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_rdn:\n"
+	"  fcvt.l.d x17, f20, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_rmm:\n"
+	"  fcvt.l.d x6, f11, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_rne:\n"
+	"  fcvt.l.d x6, f27, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_rtz:\n"
+	"  fcvt.l.d x9, f15, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8010000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8010000000000000_rup:\n"
+	"  fcvt.l.d x21, f22, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_dyn:\n"
+	"  fcvt.l.d x23, f29, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_rdn:\n"
+	"  fcvt.l.d x17, f11, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_rmm:\n"
+	"  fcvt.l.d x4, f18, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_rne:\n"
+	"  fcvt.l.d x18, f18, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_rtz:\n"
+	"  fcvt.l.d x22, f19, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fefffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fefffffffffffff_rup:\n"
+	"  fcvt.l.d x15, f21, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_dyn:\n"
+	"  fcvt.l.d x4, f22, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_rdn:\n"
+	"  fcvt.l.d x14, f16, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_rmm:\n"
+	"  fcvt.l.d x11, f8, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_rne:\n"
+	"  fcvt.l.d x24, f22, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_rtz:\n"
+	"  fcvt.l.d x19, f11, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xffefffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xffefffffffffffff_rup:\n"
+	"  fcvt.l.d x22, f2, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_dyn:\n"
+	"  fcvt.l.d x4, f31, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_rdn:\n"
+	"  fcvt.l.d x29, f19, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x29\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_rmm:\n"
+	"  fcvt.l.d x12, f31, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_rne:\n"
+	"  fcvt.l.d x28, f28, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_rtz:\n"
+	"  fcvt.l.d x20, f29, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x000fffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfffffffffffff_rup:\n"
+	"  fcvt.l.d x12, f8, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_dyn:\n"
+	"  fcvt.l.d x19, f13, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_rdn:\n"
+	"  fcvt.l.d x18, f11, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_rmm:\n"
+	"  fcvt.l.d x13, f15, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_rne:\n"
+	"  fcvt.l.d x17, f27, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_rtz:\n"
+	"  fcvt.l.d x5, f18, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x800fffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x800fffffffffffff_rup:\n"
+	"  fcvt.l.d x10, f31, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 3\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_dyn:\n"
+	"  fcvt.l.d x5, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_rdn:\n"
+	"  fcvt.l.d x15, f18, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_rmm:\n"
+	"  fcvt.l.d x11, f26, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_rne:\n"
+	"  fcvt.l.d x11, f20, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_rtz:\n"
+	"  fcvt.l.d x16, f28, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0008000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000_rup:\n"
+	"  fcvt.l.d x20, f22, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 3\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_dyn:\n"
+	"  fcvt.l.d x9, f12, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_rdn:\n"
+	"  fcvt.l.d x5, f31, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_rmm:\n"
+	"  fcvt.l.d x4, f27, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_rne:\n"
+	"  fcvt.l.d x9, f31, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_rtz:\n"
+	"  fcvt.l.d x23, f21, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8008000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8008000000000000_rup:\n"
+	"  fcvt.l.d x21, f1, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 1\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_dyn:\n"
+	"  fcvt.l.d x17, f14, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_rdn:\n"
+	"  fcvt.l.d x15, f26, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f5\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_rmm:\n"
+	"  fcvt.l.d x9, f5, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_rne:\n"
+	"  fcvt.l.d x3, f14, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f17\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_rtz:\n"
+	"  fcvt.l.d x13, f17, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x0000000000000001, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x1_rup:\n"
+	"  fcvt.l.d x15, f14, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_dyn:\n"
+	"  fcvt.l.d x4, f13, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f18\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_rdn:\n"
+	"  fcvt.l.d x28, f18, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_rmm:\n"
+	"  fcvt.l.d x15, f7, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_rne:\n"
+	"  fcvt.l.d x9, f29, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f28\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_rtz:\n"
+	"  fcvt.l.d x24, f28, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x8000000000000001, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x8000000000000001_rup:\n"
+	"  fcvt.l.d x29, f20, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x29\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 1\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_dyn:\n"
+	"  fcvt.l.d x2, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_rdn:\n"
+	"  fcvt.l.d x6, f21, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_rmm:\n"
+	"  fcvt.l.d x22, f7, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_rne:\n"
+	"  fcvt.l.d x22, f21, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f10\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_rtz:\n"
+	"  fcvt.l.d x24, f10, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f31\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000000_rup:\n"
+	"  fcvt.l.d x9, f31, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_dyn:\n"
+	"  fcvt.l.d x21, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_rdn:\n"
+	"  fcvt.l.d x22, f9, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x22\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_rmm:\n"
+	"  fcvt.l.d x28, f1, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_rne:\n"
+	"  fcvt.l.d x17, f3, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_rtz:\n"
+	"  fcvt.l.d x10, f1, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000000_rup:\n"
+	"  fcvt.l.d x18, f14, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 1\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_dyn:\n"
+	"  fcvt.l.d x23, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_rdn:\n"
+	"  fcvt.l.d x12, f24, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_rmm:\n"
+	"  fcvt.l.d x21, f29, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_rne:\n"
+	"  fcvt.l.d x27, f21, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_rtz:\n"
+	"  fcvt.l.d x6, f3, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x6\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff8000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff8000000000000_rup:\n"
+	"  fcvt.l.d x5, f27, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_dyn:\n"
+	"  fcvt.l.d x27, f15, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f16\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_rdn:\n"
+	"  fcvt.l.d x12, f16, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x12\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f30\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_rmm:\n"
+	"  fcvt.l.d x9, f30, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_rne:\n"
+	"  fcvt.l.d x24, f7, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f30\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_rtz:\n"
+	"  fcvt.l.d x20, f30, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7fffffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7fffffffffffffff_rup:\n"
+	"  fcvt.l.d x19, f20, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x19\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f22\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_dyn:\n"
+	"  fcvt.l.d x21, f22, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_rdn:\n"
+	"  fcvt.l.d x23, f20, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_rmm:\n"
+	"  fcvt.l.d x11, f6, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x11\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_rne:\n"
+	"  fcvt.l.d x26, f15, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f29\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_rtz:\n"
+	"  fcvt.l.d x20, f29, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff8000000000000, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff8000000000000_rup:\n"
+	"  fcvt.l.d x18, f13, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_dyn:\n"
+	"  fcvt.l.d x18, f2, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_rdn:\n"
+	"  fcvt.l.d x31, f27, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x31\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_rmm:\n"
+	"  fcvt.l.d x24, f27, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_rne:\n"
+	"  fcvt.l.d x28, f3, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x28\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_rtz:\n"
+	"  fcvt.l.d x26, f9, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff0000000000001, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff0000000000001_rup:\n"
+	"  fcvt.l.d x2, f21, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x2\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_dyn:\n"
+	"  fcvt.l.d x27, f19, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_rdn:\n"
+	"  fcvt.l.d x9, f1, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x9\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f7\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_rmm:\n"
+	"  fcvt.l.d x16, f7, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_rne:\n"
+	"  fcvt.l.d x26, f3, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_rtz:\n"
+	"  fcvt.l.d x10, f15, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x7ff7ffffffffffff, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x7ff7ffffffffffff_rup:\n"
+	"  fcvt.l.d x15, f15, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_dyn:\n"
+	"  fcvt.l.d x5, f20, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_rdn:\n"
+	"  fcvt.l.d x15, f12, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x15\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f13\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_rmm:\n"
+	"  fcvt.l.d x4, f13, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f15\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_rne:\n"
+	"  fcvt.l.d x29, f15, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x29\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_rtz:\n"
+	"  fcvt.l.d x24, f14, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xfff0000000000001, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xfff0000000000001_rup:\n"
+	"  fcvt.l.d x24, f8, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x24\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f19\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_dyn:\n"
+	"  fcvt.l.d x30, f19, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x30\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_rdn:\n"
+	"  fcvt.l.d x20, f9, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f24\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_rmm:\n"
+	"  fcvt.l.d x10, f24, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_rne:\n"
+	"  fcvt.l.d x5, f20, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_rtz:\n"
+	"  fcvt.l.d x26, f12, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x26\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0x5a392534a57711ad, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0x5a392534a57711ad_rup:\n"
+	"  fcvt.l.d x18, f21, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_dyn:\n"
+	"  fcvt.l.d x18, f12, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_rdn:\n"
+	"  fcvt.l.d x10, f26, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f11\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_rmm:\n"
+	"  fcvt.l.d x13, f11, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x13\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f20\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_rne:\n"
+	"  fcvt.l.d x17, f20, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x17\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_rtz:\n"
+	"  fcvt.l.d x18, f21, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_fs1_edges_frm_D (Test source fs1 value = 0xa6e895993737426c, frm = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_fs1_edges_frm_D_b0xa6e895993737426c_rup:\n"
+	"  fcvt.l.d x3, f27, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x3\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_frm_2 (Test frm, mode = dyn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f12\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_frm_2_bdyn:\n"
+	"  fcvt.l.d x18, f12, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x18\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_frm_2 (Test frm, mode = rdn) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f6\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_frm_2_brdn:\n"
+	"  fcvt.l.d x10, f6, rdn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x10\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_frm_2 (Test frm, mode = rmm) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f2\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_frm_2_brmm:\n"
+	"  fcvt.l.d x20, f2, rmm\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x20\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_frm_2 (Test frm, mode = rne) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f1\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_frm_2_brne:\n"
+	"  fcvt.l.d x21, f1, rne\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x21\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_frm_2 (Test frm, mode = rtz) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f26\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_frm_2_brtz:\n"
+	"  fcvt.l.d x5, f26, rtz\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_frm_2 (Test frm, mode = rup) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f3\n"
+	"  fsflagsi 0b00000\n"
+	"D_fcvt_l_d_cg_cp_frm_2_brup:\n"
+	"  fcvt.l.d x5, f3, rup\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_csr_fflags_vn (fflags = 10001) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f23\n"
+	"  fsflagsi 0b00000\n"
+	"  csrsi fcsr, 0b10001\n"
+	"D_fcvt_l_d_cg_cp_csr_fflags_vn_b10001:\n"
+	"  fcvt.l.d x5, f23\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x5\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	/* Testcase cp_csr_frm (Test dynamic frm, fcsr.frm = 0) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f8\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 0\n"
+	"D_fcvt_l_d_cg_cp_csr_frm_rne:\n"
+	"  fcvt.l.d x16, f8, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x16\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_csr_frm (Test dynamic frm, fcsr.frm = 1) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f14\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 1\n"
+	"D_fcvt_l_d_cg_cp_csr_frm_rtz:\n"
+	"  fcvt.l.d x4, f14, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x4\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_csr_frm (Test dynamic frm, fcsr.frm = 2) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f27\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 2\n"
+	"D_fcvt_l_d_cg_cp_csr_frm_rdn:\n"
+	"  fcvt.l.d x23, f27, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x23\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_csr_frm (Test dynamic frm, fcsr.frm = 3) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f21\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 3\n"
+	"D_fcvt_l_d_cg_cp_csr_frm_rup:\n"
+	"  fcvt.l.d x27, f21, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x27\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	/* Testcase cp_csr_frm (Test dynamic frm, fcsr.frm = 4) */
+	"  RVTEST_TESTDATA_LOAD_FLOAT_DOUBLE x1, f9\n"
+	"  fsflagsi 0b00000\n"
+	"  fsrmi 4\n"
+	"D_fcvt_l_d_cg_cp_csr_frm_rmm:\n"
+	"  fcvt.l.d x14, f9, dyn\n"
+	"  RVTEST_SIGUPD x25, x8, x7, x14\n"
+	"  RVTEST_SIGUPD_FFLAGS x25, x8, x7\n"
+	"  fsrmi 0x0\n"
+	"  mv x2, x25\n"
+	"  ACT_END\n"
+	"  ACT_FAIL_ROUTINE x16, x14, x13, x6\n"
+	"  ACT_FAIL_ROUTINE x16, x5, x4, x6\n"
+	"  ACT_FAIL_ROUTINE x16, x8, x7, x6\n"
+	"  ACT_FAIL_ROUTINE x2, x5, x4, x6\n"
+	"  ACT_FAIL_ROUTINE x25, x8, x7, x6\n"
+	"  ACT_FAIL_ROUTINE x30, x8, x7, x6\n"
+);
