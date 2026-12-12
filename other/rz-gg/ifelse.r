@@ -1,6 +1,6 @@
 write@syscall(4);
 
-main@globale(128, 128){
+main@global(128, 128){
     .var0 = 9;
     .var8 = 5;
     .var16 = 6;
